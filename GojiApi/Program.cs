@@ -28,7 +28,10 @@ builder.Services.AddScoped<IAlarmDelegate, AlarmDelegate>();
 
 var app = builder.Build();
 
-DbInitializer.Initialize(app.Services.GetRequiredService<PostgresConnectionFactory>());
+if (app.Configuration.GetValue("Database:RunInitializer", true))
+{
+    DbInitializer.Initialize(app.Services.GetRequiredService<PostgresConnectionFactory>());
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
