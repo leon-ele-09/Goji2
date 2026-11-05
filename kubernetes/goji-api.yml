@@ -36,8 +36,14 @@ spec:
           envFrom:
             - secretRef:
                 name: goji-api-secret
+          resources:
+            requests:
+              cpu: 100m
+            limits:
+              cpu: 100m
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /health
               port: 8080
             initialDelaySeconds: 5
             periodSeconds: 5
