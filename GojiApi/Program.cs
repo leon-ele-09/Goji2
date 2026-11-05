@@ -54,4 +54,20 @@ app.MapTasksEndpoints();
 app.MapUsersEndpoints();
 app.MapAlarmsEndpoints();
 
+app.MapGet("/health", (PostgresConnectionFactory factory) =>
+{
+    try
+    {
+        using var connection = factory.CreateOpenConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = "SELECT 1;";
+        command.ExecuteScalar();
+        return Results.Text("services running");
+    }
+    catch (Exception)
+    {
+        return Results.Text("database unavailable", statusCode: StatusCodes.Status503ServiceUnavailable);
+    }
+});
+
 app.Run();
