@@ -6,6 +6,9 @@ fase                         usuarios  reqs  fallas  prom_ms  p95_ms  req_s  sob
 02_afinacion_r2              20        2276  0       32.3     190     12.7   +320%
 02_afinacion                 25        2795  0       50.8     210     15.6   +561%
 02_afinacion_r2              25        2887  0       13.1     43      16.1   +71%
+03_baseline_r1               28        3197  0       14.4     54      17.9   +87%
+03_baseline_r2               28        3206  0       13.7     61      17.9   +79%
+03_baseline_r3               28        3218  0       15.9     78      18.0   +106%
 02_afinacion                 30        3456  0       9.6      32      19.3   +25%
 02_afinacion_r2              30        3415  0       11.5     52      19.1   +50%
 02_afinacion                 35        3951  0       24.7     100     22.1   +222%

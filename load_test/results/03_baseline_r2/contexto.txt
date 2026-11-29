@@ -1,0 +1,6 @@
+fecha: 2026-11-29 13:31:52
+fase: 03_baseline_r2
+replicas: 1
+cpu: {"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}
+ taskitems: 3302
+
