@@ -1,0 +1,25 @@
+1. quién tiene más tickets y cuántos ya cerró
+                  id                  |                      name                       | total_tickets | closed_tickets 
+--------------------------------------+-------------------------------------------------+---------------+----------------
+ 0fa5b514-dc24-4e25-9b09-8eefe409173f | Load Test User 30ba5aca86634c62925122041f65080d |             1 |              0
+ d4027e5f-dc2f-4dd6-be6c-4bf74a66dd66 | Load Test User a667fc38807442c391b4382b80ed986f |             1 |              0
+ b3623d34-99c5-4a70-a66b-9a317d10c358 | Load Test User 29dcd4432f944850a903d0771d62845c |             1 |              0
+ 955a978d-8a2f-4a90-b5c5-cbf77088e340 | Load Test User c4211660dcc54e0d8b0c15be54b852f7 |             1 |              0
+ b65fea4e-8e95-4d30-84f7-77448e8ebc90 | Load Test User 81773297a44b4ae894b15996882e8ad2 |             1 |              0
+ 91b0b0dc-dce9-4ee3-9f62-b211039f5061 | Load Test User 3db6c4a80c744a33ae7cde4cd303a1e0 |             1 |              0
+ f696ccb9-85e4-460c-9c9d-f1355339aacf | Load Test User 3a2ee93724a24a3096110342dd80982b |             1 |              0
+ b5806e1a-4287-420d-b4f0-146077fa1465 | Load Test User b914cc915ae641efa138eb99839cca9c |             1 |              0
+ a8281c4b-1a31-475c-bf68-8d4b86e266b3 | Load Test User ea9ff42cf8d449d7ad96d450f9b54444 |             1 |              0
+ 83bff09d-30c4-47d2-8625-41ec09d2627a | Load Test User c6f128b57fb741979047cff11cef2905 |             1 |              0
+ d42943b7-a125-4f52-aee2-e2c1ffa4d17b | Load Test User 09799ffc83c24c9daaa061eb298002f8 |             1 |              0
+ 200af765-e147-4a12-8fc7-74c0ff275560 | Load Test User e06a25f131a24ddb9dbd21620eb3a30b |             1 |              0
+ 1897a9ce-5fe4-433c-910c-fa9575aed3fc | Load Test User b2cdfe01b1eb4e3a97ae9a3defd5e6ae |             1 |              0
+ c6a8df2c-0f39-4c67-8f7f-8c34d515ab1f | Load Test User 5e159532b5db47dcb7980ba12cfc181b |             1 |              0
+ 25a034f0-96ec-4830-8dea-bb53c20e1240 | Load Test User a644c1726a544ea5909953e06d75d3eb |             1 |              0
+ f319e3c9-877d-4fd9-8fd8-428decde43c4 | Load Test User 8c95b28747ad42ae84037903800dc65b |             1 |              0
+ 9971151d-aaf1-48d7-a5c2-c782d061d12c | Load Test User ed913940d8424a8e95ff64a0d05962f3 |             1 |              0
+ 41fd028e-8ada-4521-87e8-3a4e1c0ba17d | Load Test User 61cabb2e9fc34fa082b2d03358d6fc92 |             1 |              0
+ 51b59f07-e9fb-4330-bd4c-ff441c477737 | Load Test User 07de8f996ef740d6b7ab5673b2dc5471 |             1 |              0
+ 9a411d7e-137d-4b3d-86e6-8d8650daa161 | Load Test User f03057d9585d45e09264a8426d21dc0f |             1 |              0
+(20 rows)
+
