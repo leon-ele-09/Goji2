@@ -1,0 +1,6 @@
+fecha: 2026-11-28 22:31:37
+fase: 02_afinacion
+replicas: 1
+cpu: {"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}
+ taskitems: 1053
+

@@ -1,0 +1,43 @@
+[2026-11-29 11:11:43,238] LAPTOP-58HQVUUR/INFO/locust.main: Starting Locust 2.47.0
+[2026-11-29 11:11:43,250] LAPTOP-58HQVUUR/INFO/locust.main: Run time limit set to 180 seconds
+[2026-11-29 11:11:43,260] LAPTOP-58HQVUUR/INFO/locust.runners: Ramping to 25 users at a rate of 5.00 per second
+[2026-11-29 11:11:47,315] LAPTOP-58HQVUUR/INFO/locust.runners: All users spawned: {"GojiApiUser": 25} (25 total users)
+[2026-11-29 11:14:43,078] LAPTOP-58HQVUUR/INFO/locust.main: --run-time limit reached, shutting down
+[2026-11-29 11:14:43,143] LAPTOP-58HQVUUR/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /alarms/{id}                                                                 168     0(0.00%) |      5       1      50      4 |    0.93        0.00
+GET      GET /alarms?taskItemId=...                                                       165     0(0.00%) |      5       2      25      5 |    0.92        0.00
+GET      GET /health                                                                      158     0(0.00%) |      6       1     140      4 |    0.88        0.00
+GET      GET /projects/{id}                                                               174     0(0.00%) |      6       2      62      5 |    0.97        0.00
+GET      GET /tasks/{id}                                                                  171     0(0.00%) |      5       1      84      4 |    0.95        0.00
+GET      GET /tasks?projectId=...                                                         170     0(0.00%) |      5       1      60      5 |    0.95        0.00
+GET      GET /users/{id}                                                                  175     0(0.00%) |      6       1      98      5 |    0.97        0.00
+POST     POST /alarms                                                                     350     0(0.00%) |     22       4     405      9 |    1.95        0.00
+POST     POST /alarms/{id}/cancel                                                         480     0(0.00%) |     10       1     383      5 |    2.67        0.00
+POST     POST /projects                                                                   178     0(0.00%) |     17       3     243      9 |    0.99        0.00
+POST     POST /projects/{id}/users                                                        176     0(0.00%) |     30       4     787      9 |    0.98        0.00
+POST     POST /tasks                                                                      176     0(0.00%) |     17       4     335     10 |    0.98        0.00
+POST     POST /users                                                                      357     0(0.00%) |     19       4     397      9 |    1.99        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2898     0(0.00%) |     13       1     787      6 |   16.12        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /alarms/{id}                                                                        4      5      5      5      6      6     20     25     50     50     50    168
+GET      GET /alarms?taskItemId=...                                                              5      5      6      6      6      7     16     22     25     25     25    165
+GET      GET /health                                                                             4      4      5      5      5      6     77     99    140    140    140    158
+GET      GET /projects/{id}                                                                      5      5      6      6      7     14     33     50     62     62     62    174
+GET      GET /tasks/{id}                                                                         4      5      5      5      6      7     37     78     84     84     84    171
+GET      GET /tasks?projectId=...                                                                5      5      5      5      6      7     12     37     61     61     61    170
+GET      GET /users/{id}                                                                         5      5      5      5      7     12     36     66     99     99     99    175
+POST     POST /alarms                                                                            9     11     13     17     58     96    180    200    410    410    410    350
+POST     POST /alarms/{id}/cancel                                                                5      7      8      9     13     24     71    180    380    380    380    480
+POST     POST /projects                                                                          9     10     11     12     20     86    170    240    240    240    240    178
+POST     POST /projects/{id}/users                                                               9     10     12     16     58    100    310    600    790    790    790    176
+POST     POST /tasks                                                                            10     11     12     13     33     71    140    190    340    340    340    176
+POST     POST /users                                                                             9     11     13     14     30     80    190    200    400    400    400    357
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              6      8      9     10     16     43    100    190    410    790    790   2898
+
