@@ -1,0 +1,7 @@
+fase               usuarios  reqs  fallas  prom_ms  p95_ms  req_s  sobre_ref_pct
+03_baseline_r1     28        3197  0       14.4     54      17.9   +87%
+03_baseline_r2     28        3206  0       13.7     61      17.9   +79%
+03_baseline_r3     28        3218  0       15.9     78      18.0   +106%
+04_con_semilla_r1  28        3231  0       17.7     77      18.0   +130%
+04_con_semilla_r2  28        3238  0       15.1     50      18.1   +96%
+04_con_semilla_r3  28        3237  0       10.0     30      18.1   +30%

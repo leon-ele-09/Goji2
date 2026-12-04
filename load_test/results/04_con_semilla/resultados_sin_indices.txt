@@ -1,0 +1,67 @@
+1. usuarios con mas tickets y cuantos cerrados
+                  id                  |     name     | total_tickets | closed_tickets 
+--------------------------------------+--------------+---------------+----------------
+ b7bd9f9e-dffe-40ac-babb-9cbcdfa1a7db | seed_user_1  |          8550 |           2565
+ 12f13205-6038-4c3a-aba6-84019ec79b7c | seed_user_2  |          2223 |            667
+ 0a0efe89-cc6d-4c11-8d73-cba951f5a132 | seed_user_3  |          1559 |            468
+ 30b2057e-7f75-4850-98b2-a1b1eff6599f | seed_user_4  |          1241 |            372
+ 4f4d669d-ed9f-4bea-93f9-191c5c1b1a68 | seed_user_5  |          1048 |            315
+ 68caa597-8c43-43e6-8dc6-7293fb54da7c | seed_user_6  |           916 |            273
+ 6a51fe58-68b1-4be2-9d60-fcdde38df0e8 | seed_user_7  |           819 |            246
+ 72681dcb-6f2d-42c4-8348-f176112076e2 | seed_user_8  |           744 |            224
+ d5157a48-922a-444f-a84e-c5ffb6f65851 | seed_user_9  |           685 |            205
+ 113ccb12-f83c-4b80-abce-1b952b0fb09c | seed_user_10 |           636 |            192
+(10 rows)
+
+2. las tareas de un proyecto
+                  id                  |      name       |              projectid               |              assigneeid              |      description       |  status   | priority |           createdat           
+--------------------------------------+-----------------+--------------------------------------+--------------------------------------+------------------------+-----------+----------+-------------------------------
+ ce652758-8f43-4d32-b3f7-b05d9612a666 | seed_task_35655 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | b7bd9f9e-dffe-40ac-babb-9cbcdfa1a7db | seed_description_35655 | In Review | Lowest   | 2026-03-29 01:44:12.092898+00
+ 39bf2c0d-e863-47c5-83c9-7c0d7f0ac95a | seed_task_1455  | 9a6ebb85-4d58-4abe-9017-0472586dec90 | 4bd5b066-84cb-414e-927c-d78e1913c1d3 | seed_description_1455  | In Review | Lowest   | 2025-12-09 01:44:12.092898+00
+ d6156977-ccc0-4d7f-86fb-362f4679b1fc | seed_task_11005 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | 60567b30-bb6f-46c8-83ad-aaa3ecdbb87e | seed_description_11005 | In Review | Lowest   | 2026-10-10 01:44:12.092898+00
+ 8b1d1ab8-fde9-4425-b34d-41fbb168f80e | seed_task_40855 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | a5d87c46-a413-4d63-8d1e-508edf004e7d | seed_description_40855 | In Review | Lowest   | 2025-12-29 01:44:12.092898+00
+ 1b5eb14b-4c45-4cc2-b926-05b3da138087 | seed_task_37305 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | 113ccb12-f83c-4b80-abce-1b952b0fb09c | seed_description_37305 | In Review | Lowest   | 2026-09-20 01:44:12.092898+00
+ 6ee6374b-975f-409a-8fba-207ecb92dd07 | seed_task_49105 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | 30b2057e-7f75-4850-98b2-a1b1eff6599f | seed_description_49105 | In Review | Lowest   | 2026-05-23 01:44:12.092898+00
+ ade30c46-03c1-4f05-85d7-5a0e0dea4a8b | seed_task_3605  | 9a6ebb85-4d58-4abe-9017-0472586dec90 | d1f9a6aa-7285-46af-b337-7987840c2e40 | seed_description_3605  | In Review | Lowest   | 2026-01-18 01:44:12.092898+00
+ 5a1b1f6f-95d4-4e77-a695-fa011ea73f6a | seed_task_39655 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | 2f9359c0-f754-429f-9369-cfcba7419a44 | seed_description_39655 | In Review | Lowest   | 2026-04-13 01:44:12.092898+00
+ 74de75fd-26f7-4deb-a399-9d4811f8ee8f | seed_task_27705 | 9a6ebb85-4d58-4abe-9017-0472586dec90 | c989f5e0-20d1-4cfa-9029-411927e9256d | seed_description_27705 | In Review | Lowest   | 2026-01-08 01:44:12.092898+00
+ 7e3ba440-a87f-4cc1-8734-a3310d055301 | seed_task_9855  | 9a6ebb85-4d58-4abe-9017-0472586dec90 | e1dee238-df75-4851-b277-a53ea3e0a8f2 | seed_description_9855  | In Review | Lowest   | 2026-12-04 01:44:12.092898+00
+(10 rows)
+
+3. las alarmas de una tarea
+                  id                  |              taskitemid              |                userid                |         triggeratutc          |  status   | firedatutc | lockeduntilutc |           createdat           
+--------------------------------------+--------------------------------------+--------------------------------------+-------------------------------+-----------+------------+----------------+-------------------------------
+ 45239f9a-917c-4969-8161-cb4098241e7f | 8f1aa857-aa5b-4ea4-966c-02de9f829363 | 674543b1-d143-471f-b2e0-7caaeae5cb93 | 2026-11-29 21:31:47.595458+00 | Cancelled |            |                | 2026-11-29 21:29:47.600411+00
+ 0000c8a4-24fa-4414-ad61-1376a0c484d5 | 8f1aa857-aa5b-4ea4-966c-02de9f829363 | 674543b1-d143-471f-b2e0-7caaeae5cb93 | 2026-11-29 21:32:47.604097+00 | Cancelled |            |                | 2026-11-29 21:29:47.607716+00
+(2 rows)
+
+4. usuarios con mas proyectos
+                  id                  |     name      | total_proyectos 
+--------------------------------------+---------------+-----------------
+ b7bd9f9e-dffe-40ac-babb-9cbcdfa1a7db | seed_user_1   |              50
+ 113ccb12-f83c-4b80-abce-1b952b0fb09c | seed_user_10  |              50
+ b43c0766-cc40-4028-a073-b485d82cb316 | seed_user_100 |              50
+ 7724cf55-ebcc-472d-8a2f-ba87bb4c287b | seed_user_101 |              50
+ 511868aa-08c3-401c-aca0-ac321864e319 | seed_user_102 |              50
+ ab4cddc8-33d9-42c5-a179-3065b0e1bd31 | seed_user_103 |              50
+ a982b69a-7aa4-40a0-beb9-2b01b49fed0b | seed_user_104 |              50
+ ae7b8803-b516-415d-a842-9db26731106f | seed_user_105 |              50
+ c9b116a3-0144-412d-94a0-8b421091d5f5 | seed_user_106 |              50
+ d89bad51-1d27-4e4c-951b-149ffe513dc4 | seed_user_107 |              50
+(10 rows)
+
+5. usuarios con mas alarmas y cuantas ya dispararon
+                  id                  |     name     | total_alarmas | disparadas 
+--------------------------------------+--------------+---------------+------------
+ b7bd9f9e-dffe-40ac-babb-9cbcdfa1a7db | seed_user_1  |           847 |        209
+ 12f13205-6038-4c3a-aba6-84019ec79b7c | seed_user_2  |           229 |         56
+ 0a0efe89-cc6d-4c11-8d73-cba951f5a132 | seed_user_3  |           143 |         39
+ 30b2057e-7f75-4850-98b2-a1b1eff6599f | seed_user_4  |           123 |         37
+ 4f4d669d-ed9f-4bea-93f9-191c5c1b1a68 | seed_user_5  |           112 |         26
+ 68caa597-8c43-43e6-8dc6-7293fb54da7c | seed_user_6  |            82 |         21
+ 6a51fe58-68b1-4be2-9d60-fcdde38df0e8 | seed_user_7  |            77 |         16
+ 113ccb12-f83c-4b80-abce-1b952b0fb09c | seed_user_10 |            68 |         18
+ 72681dcb-6f2d-42c4-8348-f176112076e2 | seed_user_8  |            65 |         21
+ d5157a48-922a-444f-a84e-c5ffb6f65851 | seed_user_9  |            65 |         17
+(10 rows)
+

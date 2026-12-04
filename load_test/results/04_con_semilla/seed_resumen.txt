@@ -1,0 +1,19 @@
+BEGIN
+SELECT 200
+SELECT 50
+INSERT 0 200
+INSERT 0 50
+INSERT 0 1000
+INSERT 0 50000
+INSERT 0 9000
+INSERT 0 5000
+COMMIT
+  table_name  | row_count 
+--------------+-----------
+ Alarms       |     12341
+ ProjectUsers |     17466
+ Projects     |      3798
+ TaskItems    |     53693
+ Users        |      7702
+(5 rows)
+

@@ -1,0 +1,6 @@
+fecha: 2026-12-03 18:38:13
+fase: 04_con_semilla_r2
+replicas: 1
+cpu: {"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}
+ taskitems: 53917
+
