@@ -1,0 +1,121 @@
+1. tickets por usuario y cuantos cerrados
+                                                              QUERY PLAN                                                              
+--------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1168.34..1187.42 rows=7631 width=80) (actual time=14.194..14.539 rows=7502 loops=1)
+   Sort Key: (count(t.id)) DESC, (count(t.id) FILTER (WHERE (t.status = 'Done'::text))) DESC
+   Sort Method: quicksort  Memory: 925kB
+   Buffers: shared hit=23 read=285 dirtied=1
+   ->  HashAggregate  (cost=599.92..676.23 rows=7631 width=80) (actual time=10.935..12.024 rows=7502 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 1937kB
+         Buffers: shared hit=20 read=285 dirtied=1
+         ->  Hash Left Join  (cost=228.71..523.61 rows=7631 width=86) (actual time=4.293..8.190 rows=7502 loops=1)
+               Hash Cond: (u.id = t.assigneeid)
+               Buffers: shared hit=20 read=285 dirtied=1
+               ->  Seq Scan on users u  (cost=0.00..231.31 rows=7631 width=64) (actual time=0.275..2.673 rows=7502 loops=1)
+                     Buffers: shared read=155 dirtied=1
+               ->  Hash  (cost=184.98..184.98 rows=3498 width=38) (actual time=3.992..3.993 rows=3693 loops=1)
+                     Buckets: 4096  Batches: 1  Memory Usage: 285kB
+                     Buffers: shared hit=20 read=130
+                     ->  Seq Scan on taskitems t  (cost=0.00..184.98 rows=3498 width=38) (actual time=0.243..3.262 rows=3693 loops=1)
+                           Buffers: shared hit=20 read=130
+ Planning:
+   Buffers: shared hit=163 read=16 dirtied=2
+ Planning Time: 6.168 ms
+ Execution Time: 15.400 ms
+(22 rows)
+
+2. las tareas de un proyecto
+                                                            QUERY PLAN                                                             
+-----------------------------------------------------------------------------------------------------------------------------------
+ Seq Scan on taskitems  (cost=0.05..193.78 rows=1 width=160) (actual time=0.019..0.357 rows=1 loops=1)
+   Filter: (projectid = (InitPlan 1).col1)
+   Rows Removed by Filter: 3692
+   Buffers: shared hit=152
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.05 rows=1 width=16) (actual time=0.003..0.004 rows=1 loops=1)
+           Buffers: shared hit=2
+           ->  Seq Scan on taskitems taskitems_1  (cost=0.00..184.98 rows=3498 width=16) (actual time=0.002..0.002 rows=1 loops=1)
+                 Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=15 read=2
+ Planning Time: 1.666 ms
+ Execution Time: 0.409 ms
+(13 rows)
+
+3. las alarmas de una tarea
+                                                         QUERY PLAN                                                          
+-----------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=194.92..194.93 rows=2 width=89) (actual time=3.203..3.205 rows=2 loops=1)
+   Sort Key: alarms.triggeratutc
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=4 read=102 dirtied=1
+   InitPlan 1
+     ->  Limit  (cost=0.00..0.02 rows=1 width=16) (actual time=0.008..0.010 rows=1 loops=1)
+           Buffers: shared hit=1
+           ->  Seq Scan on alarms alarms_1  (cost=0.00..176.31 rows=7431 width=16) (actual time=0.006..0.007 rows=1 loops=1)
+                 Buffers: shared hit=1
+   ->  Seq Scan on alarms  (cost=0.00..194.89 rows=2 width=89) (actual time=0.507..3.159 rows=2 loops=1)
+         Filter: (taskitemid = (InitPlan 1).col1)
+         Rows Removed by Filter: 7339
+         Buffers: shared hit=1 read=102 dirtied=1
+ Planning:
+   Buffers: shared hit=66 read=9
+ Planning Time: 5.513 ms
+ Execution Time: 3.271 ms
+(17 rows)
+
+4. proyectos por usuario
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1096.09..1115.17 rows=7631 width=72) (actual time=15.685..15.948 rows=7502 loops=1)
+   Sort Key: (count(pu.projectid)) DESC
+   Sort Method: quicksort  Memory: 866kB
+   Buffers: shared hit=155 read=70 dirtied=3
+   ->  HashAggregate  (cost=527.67..603.98 rows=7631 width=72) (actual time=13.076..14.254 rows=7502 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 1681kB
+         Buffers: shared hit=155 read=70 dirtied=3
+         ->  Hash Right Join  (cost=326.70..489.51 rows=7631 width=80) (actual time=3.535..9.015 rows=7502 loops=1)
+               Hash Cond: (pu.userid = u.id)
+               Buffers: shared hit=155 read=70 dirtied=3
+               ->  Seq Scan on projectusers pu  (cost=0.00..143.51 rows=7351 width=32) (actual time=0.662..3.601 rows=7466 loops=1)
+                     Buffers: shared read=70 dirtied=3
+               ->  Hash  (cost=231.31..231.31 rows=7631 width=64) (actual time=2.781..2.782 rows=7502 loops=1)
+                     Buckets: 8192  Batches: 1  Memory Usage: 775kB
+                     Buffers: shared hit=155
+                     ->  Seq Scan on users u  (cost=0.00..231.31 rows=7631 width=64) (actual time=0.020..0.715 rows=7502 loops=1)
+                           Buffers: shared hit=155
+ Planning:
+   Buffers: shared hit=34 read=3
+ Planning Time: 2.488 ms
+ Execution Time: 16.805 ms
+(22 rows)
+
+5. alarmas por usuario y cuantas ya dispararon
+                                                            QUERY PLAN                                                            
+----------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=1167.26..1186.33 rows=7631 width=80) (actual time=11.201..11.421 rows=7502 loops=1)
+   Sort Key: (count(a.id)) DESC, (count(a.id) FILTER (WHERE (a.status = 'Fired'::text))) DESC
+   Sort Method: quicksort  Memory: 925kB
+   Buffers: shared hit=257
+   ->  HashAggregate  (cost=598.83..675.14 rows=7631 width=80) (actual time=7.257..8.589 rows=7502 loops=1)
+         Group Key: u.id
+         Batches: 1  Memory Usage: 1937kB
+         Buffers: shared hit=257
+         ->  Hash Right Join  (cost=326.70..522.52 rows=7631 width=89) (actual time=3.271..5.054 rows=11172 loops=1)
+               Hash Cond: (a.userid = u.id)
+               Buffers: shared hit=257
+               ->  Seq Scan on alarms a  (cost=0.00..176.31 rows=7431 width=41) (actual time=0.013..0.384 rows=7341 loops=1)
+                     Buffers: shared hit=102
+               ->  Hash  (cost=231.31..231.31 rows=7631 width=64) (actual time=3.220..3.221 rows=7502 loops=1)
+                     Buckets: 8192  Batches: 1  Memory Usage: 775kB
+                     Buffers: shared hit=155
+                     ->  Seq Scan on users u  (cost=0.00..231.31 rows=7631 width=64) (actual time=0.012..1.103 rows=7502 loops=1)
+                           Buffers: shared hit=155
+ Planning:
+   Buffers: shared hit=10
+ Planning Time: 0.190 ms
+ Execution Time: 12.205 ms
+(22 rows)
+

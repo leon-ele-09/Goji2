@@ -1,0 +1,240 @@
+fecha: 2026-11-30 19:33:47
+
+PODS
+NAME                        READY   STATUS    RESTARTS       AGE    IP           NODE                         NOMINATED NODE   READINESS GATES
+goji-api-66847c9f49-hvmt5   1/1     Running   3 (122m ago)   5d1h   10.244.0.5   goji-ingress-control-plane   <none>           <none>
+goji-db-0                   1/1     Running   3 (122m ago)   5d1h   10.244.0.6   goji-ingress-control-plane   <none>           <none>
+
+DEPLOYMENT API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: "1"
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"Deployment","metadata":{"annotations":{},"name":"goji-api","namespace":"goji"},"spec":{"replicas":2,"selector":{"matchLabels":{"app":"goji-api"}},"template":{"metadata":{"labels":{"app":"goji-api"}},"spec":{"containers":[{"env":[{"name":"ASPNETCORE_ENVIRONMENT","value":"Development"},{"name":"Database__RunInitializer","value":"false"}],"envFrom":[{"secretRef":{"name":"goji-api-secret"}}],"image":"localhost/goji-api:dev","imagePullPolicy":"IfNotPresent","name":"api","ports":[{"containerPort":8080}],"readinessProbe":{"httpGet":{"path":"/health","port":8080},"initialDelaySeconds":5,"periodSeconds":5},"resources":{"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}}]}}}}
+  creationTimestamp: "2026-11-26T01:53:26Z"
+  generation: 2
+  name: goji-api
+  namespace: goji
+  resourceVersion: "31920"
+  uid: 448bd240-46b2-47d5-a644-dab3fae803d1
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: goji-api
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: goji-api
+    spec:
+      containers:
+      - env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: Development
+        - name: Database__RunInitializer
+          value: "false"
+        envFrom:
+        - secretRef:
+            name: goji-api-secret
+        image: localhost/goji-api:dev
+        imagePullPolicy: IfNotPresent
+        name: api
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 100m
+          requests:
+            cpu: 100m
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: "2026-11-26T01:53:26Z"
+    lastUpdateTime: "2026-11-26T01:53:48Z"
+    message: ReplicaSet "goji-api-66847c9f49" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: "True"
+    type: Progressing
+  - lastTransitionTime: "2026-12-01T01:32:23Z"
+    lastUpdateTime: "2026-12-01T01:32:23Z"
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: "True"
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 1
+  terminatingReplicas: 0
+  updatedReplicas: 1
+
+STATEFULSET DB
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"apps/v1","kind":"StatefulSet","metadata":{"annotations":{},"name":"goji-db","namespace":"goji"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"goji-db"}},"serviceName":"goji-db","template":{"metadata":{"labels":{"app":"goji-db"}},"spec":{"containers":[{"env":[{"name":"POSTGRES_PASSWORD","value":"password"},{"name":"PGDATA","value":"/var/lib/postgresql/data/pgdata"}],"image":"postgres:17.6-alpine3.22","name":"postgres","ports":[{"containerPort":5432,"name":"postgres"}],"readinessProbe":{"exec":{"command":["pg_isready","-h","127.0.0.1","-U","postgres","-d","goji"]},"initialDelaySeconds":5,"periodSeconds":5},"volumeMounts":[{"mountPath":"/var/lib/postgresql/data","name":"data"},{"mountPath":"/docker-entrypoint-initdb.d","name":"init","readOnly":true}]}],"volumes":[{"configMap":{"name":"goji-db-init"},"name":"init"}]}},"volumeClaimTemplates":[{"metadata":{"name":"data"},"spec":{"accessModes":["ReadWriteOnce"],"resources":{"requests":{"storage":"5Gi"}}}}]}}
+  creationTimestamp: "2026-11-26T01:50:04Z"
+  generation: 1
+  name: goji-db
+  namespace: goji
+  resourceVersion: "779"
+  uid: 027b2aa1-ce68-473d-bff2-d5f3f8c15e89
+spec:
+  persistentVolumeClaimRetentionPolicy:
+    whenDeleted: Retain
+    whenScaled: Retain
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: goji-db
+  serviceName: goji-db
+  template:
+    metadata:
+      labels:
+        app: goji-db
+    spec:
+      containers:
+      - env:
+        - name: POSTGRES_PASSWORD
+          value: password
+        - name: PGDATA
+          value: /var/lib/postgresql/data/pgdata
+        image: postgres:17.6-alpine3.22
+        imagePullPolicy: IfNotPresent
+        name: postgres
+        ports:
+        - containerPort: 5432
+          name: postgres
+          protocol: TCP
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -h
+            - 127.0.0.1
+            - -U
+            - postgres
+            - -d
+            - goji
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: data
+        - mountPath: /docker-entrypoint-initdb.d
+          name: init
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: goji-db-init
+        name: init
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+      partition: 0
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      volumeMode: Filesystem
+    status:
+      phase: Pending
+status:
+  availableReplicas: 1
+  collisionCount: 0
+  currentReplicas: 1
+  currentRevision: goji-db-5d5fb9b78d
+  observedGeneration: 1
+  readyReplicas: 1
+  replicas: 1
+  updateRevision: goji-db-5d5fb9b78d
+  updatedReplicas: 1
+
+SERVICIOS INGRESS HPA
+NAME               TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)          AGE
+service/goji-api   NodePort    10.96.51.32   <none>        8080:30080/TCP   5d1h
+service/goji-db    ClusterIP   None          <none>        5432/TCP         5d1h
+
+NAME                                 CLASS     HOSTS        ADDRESS   PORTS   AGE
+ingress.networking.k8s.io/goji-api   traefik   goji.local             80      5d1h
+
+CLUSTER
+NAME                         STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                       KERNEL-VERSION                              CONTAINER-RUNTIME
+goji-ingress-control-plane   Ready    control-plane   5d1h   v1.37.0   10.89.3.2     <none>        Debian GNU/Linux 13 (trixie)   6.6.114.1-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                1150m (9%)  100m (0%)
+  memory             490Mi (6%)  340Mi (4%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+Events:              <none>
+
+POSTGRES
+ max_connections 
+-----------------
+ 100
+(1 row)
+
+ shared_buffers 
+----------------
+ 128MB
+(1 row)
+
+ work_mem 
+----------
+ 4MB
+(1 row)
+
