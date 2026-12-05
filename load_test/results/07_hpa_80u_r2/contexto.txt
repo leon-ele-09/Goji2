@@ -1,0 +1,6 @@
+fecha: 2026-12-04 23:08:40
+fase: 07_hpa_80u_r2
+pods api: 3
+cpu: {"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}
+ taskitems: 61356
+

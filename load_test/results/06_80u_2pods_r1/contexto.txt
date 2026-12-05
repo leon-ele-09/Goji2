@@ -1,0 +1,6 @@
+fecha: 2026-12-04 22:04:01
+fase: 06_80u_2pods_r1
+pods api: 2
+cpu: {"limits":{"cpu":"100m"},"requests":{"cpu":"100m"}}
+ taskitems: 55714
+

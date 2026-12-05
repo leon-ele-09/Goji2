@@ -1,0 +1,58 @@
+[2026-12-04 22:23:51,984] LAPTOP-58HQVUUR/INFO/locust.main: Starting Locust 2.47.0
+[2026-12-04 22:23:51,997] LAPTOP-58HQVUUR/INFO/locust.main: Run time limit set to 180 seconds
+[2026-12-04 22:23:52,011] LAPTOP-58HQVUUR/INFO/locust.runners: Ramping to 80 users at a rate of 5.00 per second
+[2026-12-04 22:24:07,162] LAPTOP-58HQVUUR/INFO/locust.runners: All users spawned: {"GojiApiUser": 80} (80 total users)
+[2026-12-04 22:26:51,790] LAPTOP-58HQVUUR/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-04 22:26:51,865] LAPTOP-58HQVUUR/INFO/locust.main: Shutting down (exit code 0)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /alarms/{id}                                                                 503     0(0.00%) |      7       1     160      4 |    2.80        0.00
+GET      GET /alarms?taskItemId=...                                                       495     0(0.00%) |      7       1     155      5 |    2.75        0.00
+GET      GET /health                                                                      483     0(0.00%) |      7       1     241      4 |    2.69        0.00
+GET      GET /projects/{id}                                                               533     0(0.00%) |     11       2     379      5 |    2.97        0.00
+GET      GET /tasks/{id}                                                                  525     0(0.00%) |      7       1     142      4 |    2.92        0.00
+GET      GET /tasks?projectId=...                                                         512     0(0.00%) |      9       2     311      5 |    2.85        0.00
+GET      GET /users/{id}                                                                  541     0(0.00%) |      9       1     303      5 |    3.01        0.00
+POST     POST /alarms                                                                    1098     0(0.00%) |     23       3     597      9 |    6.11        0.00
+POST     POST /alarms/{id}/cancel                                                        1464     0(0.00%) |     13       1     596      5 |    8.15        0.00
+POST     POST /projects                                                                   560     0(0.00%) |     17       3     577      9 |    3.12        0.00
+POST     POST /projects/{id}/users                                                        556     0(0.00%) |     31       4     832      8 |    3.09        0.00
+POST     POST /tasks                                                                      552     0(0.00%) |     19       4     483      9 |    3.07        0.00
+POST     POST /users                                                                     1119     0(0.00%) |     23       5     724     12 |    6.23        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      8941     0(0.00%) |     15       1     832      6 |   49.75        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /alarms/{id}                                                                        4      5      6      6      7     23     60     98    160    160    160    503
+GET      GET /alarms?taskItemId=...                                                              5      5      6      6      7     18     46     86    160    160    160    495
+GET      GET /health                                                                             4      5      5      5      6      9     93    120    240    240    240    483
+GET      GET /projects/{id}                                                                      5      6      6      7      8     55    110    150    380    380    380    533
+GET      GET /tasks/{id}                                                                         4      5      5      6      7     14     67     93    140    140    140    525
+GET      GET /tasks?projectId=...                                                                5      5      6      6      7     18     83    170    310    310    310    512
+GET      GET /users/{id}                                                                         5      5      6      6      7     30    120    160    300    300    300    541
+POST     POST /alarms                                                                            9     10     12     13     30    130    250    320    550    600    600   1098
+POST     POST /alarms/{id}/cancel                                                                5      7      8      9     11     60    130    210    530    600    600   1464
+POST     POST /projects                                                                          9     10     11     11     16     52    160    290    580    580    580    560
+POST     POST /projects/{id}/users                                                               8      9     11     14     72    140    320    520    830    830    830    556
+POST     POST /tasks                                                                             9     11     11     12     15     67    180    350    480    480    480    552
+POST     POST /users                                                                            12     13     14     15     25     87    210    240    680    720    720   1119
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              6      8     10     11     15     58    160    240    580    830    830   8941
+
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/home/lvigi/locust-venv/lib64/python3.14/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: I/O operation on closed file.
+2026-12-05T06:26:51Z <Greenlet at 0x705e2266ca40: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x705e22678ec0>>> failed with ValueError
+
+[2026-12-04 22:26:51,879] LAPTOP-58HQVUUR/CRITICAL/locust.main: Unhandled exception in greenlet: <Greenlet at 0x705e2266ca40: <bound method StatsCSVFileWriter.stats_writer of <locust.stats.StatsCSVFileWriter object at 0x705e22678ec0>>>
+Traceback (most recent call last):
+  File "src/gevent/greenlet.py", line 912, in gevent._gevent_cgreenlet.Greenlet.run
+  File "/home/lvigi/locust-venv/lib64/python3.14/site-packages/locust/stats.py", line 1170, in stats_writer
+    self.requests_csv_filehandle.seek(requests_csv_data_start)
+    ^^^^^^^
+ValueError: I/O operation on closed file.
